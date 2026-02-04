@@ -1,0 +1,71 @@
+# 价格追踪平台配置
+
+# 数据库配置
+database:
+  type: sqlite  # sqlite / postgresql / mysql
+  path: data/price_tracker.db
+  # 如果使用其他数据库:
+  # host: localhost
+  # port: 5432
+  # user: admin
+  # password: secret
+  # database: price_tracker
+
+# 爬虫配置
+crawler:
+  # 请求间隔（秒）
+  request_interval: 2
+  # 超时时间（秒）
+  timeout: 30
+  # 重试次数
+  max_retries: 3
+  # 是否使用代理
+  use_proxy: false
+  # 代理池地址
+  proxy_pool_url: ""
+
+# 定时任务配置
+scheduler:
+  # 价格爬取间隔（小时）
+  crawl_interval_hours: 6
+  # 报表生成时间（cron表达式）
+  report_cron: "0 9 * * *"  # 每天早上9点
+  # 推送时间（cron表达式）
+  push_cron: "0 9 * * 1"    # 每周一早上9点
+
+# 推送配置
+notification:
+  # 推送方式: webhook / email / dingtalk / wechat
+  type: webhook
+  webhook:
+    url: ""
+  email:
+    smtp_host: ""
+    smtp_port: 465
+    username: ""
+    password: ""
+    recipients: []
+  dingtalk:
+    webhook_url: ""
+    secret: ""
+  wechat:
+    corp_id: ""
+    agent_id: ""
+    secret: ""
+
+# 图表配置
+chart:
+  # 输出目录
+  output_dir: output/charts
+  # 默认时间范围（天）
+  default_days: 30
+  # 图表样式
+  style: seaborn
+  # 图表尺寸
+  figsize: [12, 6]
+
+# 日志配置
+logging:
+  level: INFO
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: logs/price_tracker.log
